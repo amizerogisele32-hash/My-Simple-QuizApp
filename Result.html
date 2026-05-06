@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Result</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        if (sessionStorage.getItem("isLoggedIn") !== "true") { window.location.href = "login.html"; }
+    </script>
+    <style>
+        body { font-family: Arial;
+           text-align: center;
+            padding: 50px;
+            background: linear-gradient(#007BFF), 
+                url('quiz3.jpg') no-repeat center center fixed;
+           }
+        .btn { padding: 10px 20px; 
+          margin: 10px;
+           cursor: pointer;
+            border-radius: 5px;
+             border: none;
+              font-weight: bold;
+             }
+        .download { background: #17a2b8;
+           color: white; 
+          }
+        .logout { background: #dc3545;
+           color: white;
+           }
+    </style>
+</head>
+<body>
+    <h1>Result</h1>
+    <p id="out"></p>
+    <button class="btn download" onclick="pdf()">Download Certificate</button>
+    <button class="btn logout" onclick="logout()">Logout</button>
+
+    <script>
+        let s = localStorage.getItem("score") || 0;
+        let t = localStorage.getItem("total") || 0;
+        let user = sessionStorage.getItem("activeUser") || "Student";
+        document.getElementById("out").innerText = "Final Score: " + s + " / " + t;
+
+        function logout() { sessionStorage.clear(); window.location.href = "Home.html"; }
+
+        function pdf() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF("landscape");
+            doc.text("CERTIFICATE OF COMPLETION", 148, 50, { align: "center" });
+            doc.text("Awarded to: " + user.toUpperCase(), 148, 80, { align: "center" });
+            doc.text("Score: " + s + " / " + t, 148, 110, { align: "center" });
+            doc.save("Certificate.pdf");
+        }
+    </script>
+</body>
+</html>

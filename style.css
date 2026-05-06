@@ -1,0 +1,116 @@
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    font-family: Arial;
+    text-align: center;
+    background-image: url('Photos/quiz3.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #007BFF;
+    padding: 15px 30px;
+}
+
+.logo-brand {
+    display: flex;
+    align-items: center;
+}
+
+.logo-brand img {
+    width: 40px;
+    margin-right: 10px;
+}
+
+.brand {
+    color: white;
+    margin: 0;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 5px;
+}
+
+.nav-links a:hover {
+    background: #00c6ff;
+}
+
+/* MAIN CONTENT */
+.main-content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* BOX (used everywhere) */
+.box {
+    background: rgba(255,255,255,0.9);
+    padding: 25px;
+    border-radius: 12px;
+    width: 350px;
+    max-width: 90%;
+}
+
+/* BUTTONS */
+button, .btn {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.primary {
+    background: #007BFF;
+    color: white;
+}
+
+.primary:hover {
+    background: #0056b3;
+}
+
+.secondary {
+    background: gray;
+    color: white;
+}
+
+.secondary:hover {
+    background: darkgray;
+}
+
+.success {
+    background: #28a745;
+    color: white;
+}
+
+.success:hover {
+    background: #1e7e34;
+}
+
+/* INPUTS */
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+/* FOOTER */
+footer {
+    background: black;
+    color: white;
+    padding: 15px;
+}

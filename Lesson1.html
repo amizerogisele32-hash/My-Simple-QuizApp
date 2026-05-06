@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 1 | Web Basics</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            /* Ensure the path to your photo is correct */
+            background: linear-gradient(#007BFF), 
+                        url('Photos/quiz3.jpg') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #007BFF;
+            padding: 15px 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .logo-brand {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-brand img {
+            width: 40px;
+            margin-right: 10px;
+            border-radius: 50%;
+        }
+
+        .brand {
+            color: white;
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: left; /* Better for reading content */
+        }
+
+        h1 {
+            color: #007BFF;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #333;
+            border-left: 5px solid #007BFF;
+            padding-left: 10px;
+            margin-top: 25px;
+        }
+
+        p {
+            line-height: 1.6;
+            color: #444;
+        }
+
+        ul {
+            background: #f8f9fa;
+            padding: 20px 40px;
+            border-radius: 8px;
+            list-style-type: square;
+        }
+
+        li {
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        .start-btn {
+            display: block;
+            width: 200px;
+            margin: 30px auto 0;
+            padding: 15px;
+            background: #28a745; /* Green looks better for 'Start' */
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+            transition: 0.3s;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .start-btn:hover {
+            background: #218838;
+            transform: translateY(-3px);
+            box-shadow: 0px 6px 15px rgba(0,0,0,0.2);
+        }
+
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 15px;
+            }
+            .nav-links {
+                margin-top: 15px;
+            }
+            .nav-links a {
+                margin: 0 5px;
+                font-size: 14px;
+            }
+            .container {
+                margin: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo-brand">
+        <img src="QuizApp.png" alt="Logo">
+        <h2 class="brand">Quiz❔App</h2>
+    </div>
+
+    <div class="nav-links">
+        <a href="Home.html">Home</a>
+        <a href="Quiz_page.html">Quiz</a>
+        <a href="Result.html">Result</a>
+    </nav>
+</div>
+
+<main class="container">
+    <h1>Web Development Basics</h1>
+
+    <h2>1. HTML (Structure)</h2>
+    <p>HTML stands for <strong>HyperText Markup Language</strong>. It defines the skeleton of your website.</p>
+    <ul>
+        <li><code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code> - Headings</li>
+        <li><code>&lt;p&gt;</code> - Paragraphs of text</li>
+        <li><code>&lt;a&gt;</code> - Hyperlinks to other pages</li>
+        <li><code>&lt;img&gt;</code> - Displaying images</li>
+    </ul>
+
+    <h2>2. CSS (Style)</h2>
+    <p>CSS (Cascading Style Sheets) controls how elements look (colors, fonts, layout).</p>
+    <ul>
+        <li><code>color</code> - Changes text color</li>
+        <li><code>background</code> - Sets background colors or images</li>
+        <li><code>margin</code> - Controls space <em>outside</em> elements</li>
+        <li><code>padding</code> - Controls space <em>inside</em> elements</li>
+    </ul>
+
+    <h2>3. JavaScript (Functionality)</h2>
+    <p>JavaScript is the engine that makes the page interactive and handles data.</p>
+    <ul>
+        <li>Responding to button clicks</li>
+        <li>Validating login forms (like the one you just used!)</li>
+        <li>Updating content without refreshing</li>
+    </ul>
+
+    <a href="Quiz_page.html" class="start-btn">Start Quiz</a>
+</main>
+
+<footer>
+    <p>© 2026 Quiz❔App | Designed by Gisele Amizero</p>
+</footer>
+
+<script>
+    // 1. Check if the session exists (Matches your new Login Page)
+    if (sessionStorage.getItem("isLoggedIn") !== "true") {
+        alert("Session expired or Access Denied. Please log in.");
+        window.location.href = "login.html"; 
+    } else {
+        // 2. If logged in, set the progress level
+        localStorage.setItem("level", "1");
+        console.log("Welcome, " + sessionStorage.getItem("activeUser"));
+    }
+</script>
+
+</body>
+</html>

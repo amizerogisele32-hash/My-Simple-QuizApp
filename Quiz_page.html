@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="shortcut icon" href="Photos/QuizApp.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz | Web Development</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: linear-gradient(#007BFF), 
+                        url('quiz3.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #007BFF;
+            padding: 15px 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .logo-brand {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-brand img {
+            width: 40px;
+            margin-right: 10px;
+        }
+
+        .brand {
+            color: white;
+            margin: 0;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+            padding: 8px 12px;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .box {
+            background: white;
+            width: 100%;
+            max-width: 450px;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #007BFF;
+        }
+
+        #question {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        #options button {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #f8f9fa;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.2s ease;
+        }
+
+        #options button:hover:not([disabled]) {
+            background: #e9ecef;
+            border-color: #007BFF;
+        }
+
+        #options button[disabled] {
+            cursor: not-type;
+        }
+
+        .next-btn {
+            width: 100%;
+            padding: 12px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .next-btn:hover {
+            background: #0056b3;
+        }
+
+        footer {
+            background: black;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                padding: 10px;
+            }
+            .nav-links { margin-top: 10px; }
+            .box { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo-brand">
+            <img src="QuizApp.png" alt="Logo">
+            <h2 class="brand">Quiz❔App</h2>
+        </div>
+        <div class="nav-links">
+            <a href="Home.html">Home</a>
+            <a href="Quiz_page.html">Quiz</a>
+            <a href="Result.html">Result</a>
+            <a href="#" onclick="logout()" style="color: #ffcccc;">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="box">
+            <h2>Quiz</h2>
+            <p id="question">Loading question...</p>
+            <div id="options"></div>
+            <button class="next-btn" onclick="nextQ()">Next Question</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Quiz❔App | Gisele Amizero</p>
+    </footer>
+
+    <script>
+        // 1. SECURITY CHECK (Ensures user is logged in)
+        if (sessionStorage.getItem("isLoggedIn") !== "true") {
+            window.location.href = "login.html"; 
+        }
+
+        let questions = [
+            { q: "What does HTML stand for?", options: ["Hyper Text Markup Language","High Tech Modern Language","Home Tool Markup Language"], answer: "Hyper Text Markup Language" },
+            { q: "Which tag is used to create a link in HTML?", options: ["<a>","<link>","<href>"], answer: "<a>" },
+            { q: "Which CSS property changes text color?", options: ["font-style","color","background"], answer: "color" },
+            { q: "Which language is used for styling web pages?", options: ["HTML","JavaScript","CSS"], answer: "CSS" },
+            { q: "Inside which HTML tag do we put JavaScript?", options: ["<js>","<script>","<javascript>"], answer: "<script>" },
+            { q: "Which symbol is used for comments in JavaScript?", options: ["//","","#"], answer: "//" },
+            { q: "Which method is used to select an element by ID?", options: ["getElementById()","querySelectorAll()","getElements()"], answer: "getElementById()" },
+            { q: "Which HTML attribute is used for images?", options: ["src","href","link"], answer: "src" },
+            { q: "Which CSS property is used for spacing inside an element?", options: ["margin","padding","border"], answer: "padding" },
+            { q: "Which JavaScript keyword is used to declare a variable?", options: ["var","int","string"], answer: "var" }
+        ];
+
+        let i = 0;
+        let score = 0;
+        let answered = false;
+
+        function load() {
+            answered = false;
+            let q = questions[i];
+            document.getElementById("question").innerText = q.q;
+
+            let opt = document.getElementById("options");
+            opt.innerHTML = "";
+
+            q.options.forEach(o => {
+                let b = document.createElement("button");
+                b.innerText = o;
+                b.onclick = () => {
+                    if(answered) return; // Prevent clicking multiple times
+                    answered = true;
+
+                    if (o === q.answer) {
+                        score++;
+                        b.style.backgroundColor = "#28a745"; // Green for correct
+                        b.style.color = "white";
+                    } else {
+                        b.style.backgroundColor = "#dc3545"; // Red for wrong
+                        b.style.color = "white";
+                    }
+
+                    // Disable all buttons after choice
+                    let buttons = document.querySelectorAll("#options button");
+                    buttons.forEach(btn => btn.disabled = true);
+                };
+                opt.appendChild(b);
+            });
+        }
+
+        function nextQ() {
+            if (!answered) {
+                alert("Please select an answer first!");
+                return;
+            }
+
+            i++;
+
+            if (i < questions.length) {
+                load();
+            } else {
+                // Save results and go to result page
+                localStorage.setItem("score", score);
+                localStorage.setItem("total", questions.length);
+                window.location.href = "Result.html";
+            }
+        }
+
+        function logout() {
+            sessionStorage.clear();
+            window.location.href = "login.html";
+        }
+
+        // Start Quiz
+        load();
+    </script>
+</body>
+</html>

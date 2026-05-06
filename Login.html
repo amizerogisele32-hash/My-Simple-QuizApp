@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Learning Portal</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('quiz3.jpg') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        .box {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #007BFF;
+        }
+
+        /* Toggle Password Button */
+        .toggle-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #007BFF;
+            cursor: pointer;
+            font-size: 12px;
+            width: auto;
+            margin: 0;
+            padding: 5px;
+        }
+
+        button.login-btn {
+            width: 100%;
+            padding: 12px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button.login-btn:hover {
+            background: #0056b3;
+        }
+
+        #msg {
+            height: 20px;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        .footer-links {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .link {
+            color: #007BFF;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Login</h2>
+
+    <div class="input-group">
+        <input id="username" type="text" placeholder="Username" autocomplete="username">
+    </div>
+
+    <div class="input-group">
+        <input id="password" type="password" placeholder="Password">
+        <button type="button" class="toggle-btn" onclick="togglePass()">Show</button>
+    </div>
+
+    <button class="login-btn" onclick="login()">Sign In</button>
+
+    <p id="msg"></p>
+
+    <div class="footer-links">
+        New here? <a href="Signup.html" class="link">Create Account</a>
+    </div>
+</div>
+
+<script>
+    // 1. Get users from LocalStorage (where they registered)
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+
+    // Press Enter to Login
+    document.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") login();
+    });
+
+    function togglePass() {
+        const p = document.getElementById("password");
+        const btn = document.querySelector(".toggle-btn");
+        if (p.type === "password") {
+            p.type = "text";
+            btn.innerText = "Hide";
+        } else {
+            p.type = "password";
+            btn.innerText = "Show";
+        }
+    }
+
+   function login() {
+    // Explicitly grab the message element
+    const msg = document.getElementById("msg"); 
+    const u = document.getElementById("username").value.trim();
+    const p = document.getElementById("password").value.trim();
+
+    console.log("Attempting login for:", u); // Debug line
+
+    if (!u || !p) {
+        msg.style.color = "red";
+        msg.innerText = "All fields are required!";
+        return;
+    }
+
+    const userFound = users.find(user => user.username === u && user.password === p);
+
+    if (userFound) {
+        console.log("User found! Redirecting...");
+        msg.style.color = "green";
+        msg.innerText = "Login successful! Redirecting...";
+
+        sessionStorage.setItem("isLoggedIn", "true");
+        sessionStorage.setItem("activeUser", u);
+
+        setTimeout(() => {
+            window.location.href = "Lesson1.html";
+        }, 1000);
+    } else {
+        console.log("Login failed: User not found.");
+        msg.style.color = "red";
+        msg.innerText = "Invalid username or password.";
+    }
+}
+</script>
+
+</body>
+</html>

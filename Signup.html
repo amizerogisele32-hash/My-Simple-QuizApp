@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sign Up</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    margin-top: 90px;
+    font-family: Arial;
+    text-align: center;
+    align-items: center;
+    background-image: url('quiz3.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.box {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  width: 320px;
+  text-align: center;
+}
+
+input, button {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+button {
+  background: green;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background: darkgreen;
+}
+
+.link {
+  display: block;
+  margin-top: 10px;
+  color: #007BFF;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+#msg {
+  margin-top: 10px;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>Sign Up</h2>
+
+  <input id="user" placeholder="Username">
+  <input id="pass" type="password" placeholder="Password">
+
+  <button onclick="register()">Create Account</button>
+
+  <p id="msg"></p>
+
+  <a href="Login.html" class="link">Already have account? Login</a>
+</div>
+
+<script>
+let users = JSON.parse(localStorage.getItem("users")) || [];
+
+function register(){
+  let u = document.getElementById("user").value.trim();
+  let p = document.getElementById("pass").value.trim();
+
+  // ✅ check empty
+  if(u === "" || p === ""){
+    msg.style.color = "red";
+    msg.innerText = "Please fill all fields";
+    return;
+  }
+
+  // ✅ check username length
+  if(u.length < 3){
+    msg.style.color = "red";
+    msg.innerText = "Username must be at least 3 characters";
+    return;
+  }
+
+  // ✅ check password length
+  if(p.length < 3){
+    msg.style.color = "red";
+    msg.innerText = "Password must be at least 3 characters";
+    return;
+  }
+
+  // ✅ check duplicate (case insensitive)
+  let exists = users.find(x => x.username.toLowerCase() === u.toLowerCase());
+  if(exists){
+    msg.style.color = "red";
+    msg.innerText = "Username already exists";
+    return;
+  }
+
+  // ✅ save user
+  users.push({username: u, password: p});
+  localStorage.setItem("users", JSON.stringify(users));
+
+  msg.style.color = "green";
+  msg.innerText = "Account created successfully!";
+
+  // clear inputs
+  document.getElementById("user").value = "";
+  document.getElementById("pass").value = "";
+
+  // redirect after 1 second
+  setTimeout(() => {
+    window.location.href = "Login.html";
+  }, 1000);
+}
+</script>
+
+</body>
+</html>
