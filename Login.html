@@ -55,7 +55,7 @@
             border-color: #007BFF;
         }
 
-        /* Toggle Password Button */
+        
         .toggle-btn {
             position: absolute;
             right: 10px;
@@ -130,10 +130,10 @@
 </div>
 
 <script>
-    // 1. Get users from LocalStorage (where they registered)
+    
     const users = JSON.parse(localStorage.getItem("users")) || [];
 
-    // Press Enter to Login
+    
     document.addEventListener("keypress", (e) => {
         if (e.key === "Enter") login();
     });
@@ -151,12 +151,12 @@
     }
 
    function login() {
-    // Explicitly grab the message element
+    
     const msg = document.getElementById("msg"); 
     const u = document.getElementById("username").value.trim();
     const p = document.getElementById("password").value.trim();
 
-    console.log("Attempting login for:", u); // Debug line
+    console.log("Attempting login for:", u); 
 
     if (!u || !p) {
         msg.style.color = "red";

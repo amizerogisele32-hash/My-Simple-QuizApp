@@ -15,7 +15,7 @@
             margin: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             text-align: center;
-            /* Ensure the path to your photo is correct */
+            
             background: linear-gradient(#007BFF), 
                         url('Photos/quiz3.jpg') no-repeat center center fixed;
             background-size: cover;
@@ -68,7 +68,7 @@
             padding: 40px;
             border-radius: 15px;
             box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-            text-align: left; /* Better for reading content */
+            text-align: left;
         }
 
         h1 {
@@ -106,7 +106,7 @@
             width: 200px;
             margin: 30px auto 0;
             padding: 15px;
-            background: #28a745; /* Green looks better for 'Start' */
+            background: #28a745; 
             color: white;
             text-decoration: none;
             border-radius: 8px;
@@ -201,12 +201,12 @@
 </footer>
 
 <script>
-    // 1. Check if the session exists (Matches your new Login Page)
+    
     if (sessionStorage.getItem("isLoggedIn") !== "true") {
         alert("Session expired or Access Denied. Please log in.");
         window.location.href = "login.html"; 
     } else {
-        // 2. If logged in, set the progress level
+        
         localStorage.setItem("level", "1");
         console.log("Welcome, " + sessionStorage.getItem("activeUser"));
     }

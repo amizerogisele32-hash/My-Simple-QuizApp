@@ -136,12 +136,11 @@
 </footer>
 
 <script>
-    // 1. UPDATED: Check sessionStorage instead of localStorage
     function checkLogin() {
         return sessionStorage.getItem("isLoggedIn") === "true";
     }
 
-    // Update the UI on load
+    
     window.onload = function() {
         const btn = document.getElementById("mainActionBtn");
         const logoutNav = document.getElementById("logoutNav");
@@ -185,7 +184,6 @@
     }
 
     function logout() {
-        // Clear only session data so we don't delete registered users
         sessionStorage.clear();
         window.location.href = "login.html";
     }

@@ -175,7 +175,6 @@
     </footer>
 
     <script>
-        // 1. SECURITY CHECK (Ensures user is logged in)
         if (sessionStorage.getItem("isLoggedIn") !== "true") {
             window.location.href = "login.html"; 
         }
@@ -209,19 +208,19 @@
                 let b = document.createElement("button");
                 b.innerText = o;
                 b.onclick = () => {
-                    if(answered) return; // Prevent clicking multiple times
+                    if(answered) return;
                     answered = true;
 
                     if (o === q.answer) {
                         score++;
-                        b.style.backgroundColor = "#28a745"; // Green for correct
+                        b.style.backgroundColor = "#28a745"; 
                         b.style.color = "white";
                     } else {
-                        b.style.backgroundColor = "#dc3545"; // Red for wrong
+                        b.style.backgroundColor = "#dc3545"; 
                         b.style.color = "white";
                     }
 
-                    // Disable all buttons after choice
+                    
                     let buttons = document.querySelectorAll("#options button");
                     buttons.forEach(btn => btn.disabled = true);
                 };
@@ -240,7 +239,7 @@
             if (i < questions.length) {
                 load();
             } else {
-                // Save results and go to result page
+                
                 localStorage.setItem("score", score);
                 localStorage.setItem("total", questions.length);
                 window.location.href = "Result.html";
@@ -252,7 +251,7 @@
             window.location.href = "login.html";
         }
 
-        // Start Quiz
+        
         load();
     </script>
 </body>

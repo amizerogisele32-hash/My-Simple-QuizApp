@@ -85,28 +85,28 @@ function register(){
   let u = document.getElementById("user").value.trim();
   let p = document.getElementById("pass").value.trim();
 
-  // ✅ check empty
+  
   if(u === "" || p === ""){
     msg.style.color = "red";
     msg.innerText = "Please fill all fields";
     return;
   }
 
-  // ✅ check username length
+  
   if(u.length < 3){
     msg.style.color = "red";
     msg.innerText = "Username must be at least 3 characters";
     return;
   }
 
-  // ✅ check password length
+  
   if(p.length < 3){
     msg.style.color = "red";
     msg.innerText = "Password must be at least 3 characters";
     return;
   }
 
-  // ✅ check duplicate (case insensitive)
+  
   let exists = users.find(x => x.username.toLowerCase() === u.toLowerCase());
   if(exists){
     msg.style.color = "red";
@@ -114,18 +114,18 @@ function register(){
     return;
   }
 
-  // ✅ save user
+  
   users.push({username: u, password: p});
   localStorage.setItem("users", JSON.stringify(users));
 
   msg.style.color = "green";
   msg.innerText = "Account created successfully!";
 
-  // clear inputs
+
   document.getElementById("user").value = "";
   document.getElementById("pass").value = "";
 
-  // redirect after 1 second
+  
   setTimeout(() => {
     window.location.href = "Login.html";
   }, 1000);
